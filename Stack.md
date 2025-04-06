@@ -3,19 +3,44 @@ A stack is a linear data structure that follows the last in first out (LIFO) phi
 
 Why would one choose to implement a stack as an array? One would choose to implement a stack as an array for better **cache performance**. Modern computers use cache to speed up the access of frequently or recently used data or instructions; cache works by storing recently or frequently accessed data or instructions. Whenever the CPU needs to load instructions or data from memory it first checks cache. Accessing cache is faster than accessing the main memory. This means whenever a cache miss occurs the CPU spends more resources accessing needed instructions or data. 
 
-Accessing an element in an array based stack means the CPU will load as much of that memory region into cache for future accesses because of spatial locality. Spatial locality states that data near each other in memory has higher probability of being accessed than data further away in memory. Having the stack as an array means we can access numerous elements quicker because the entire memory region may have been loaded into cache during the last access versus that of a linked list based stack where we each link may be a potential cache miss which is costly.
+Accessing an element in an array based stack means the CPU will load as much of that memory region into cache for future accesses because of spatial locality. Spatial locality states that data near each other in memory has higher probability of being accessed in the future than data further away in memory. Implementing the stack as an array means we can access numerous elements quicker because the entire memory region may have been loaded into cache during the last access versus that of a linked based stack where we each link may be a potential cache miss which is costly.
+
+On the other hand, one would choose to implement a stack as a linked structure because an array based stack maybe fixed in terms of size if it is not implemented as a resizable array. A linked structure is not fixed in terms of size. It grows as along memory is available.
 
 ## Array Based Stack
 
-Our library has an array based stack implementation. The array based stack is represented by this structure: 
-`
+Our library has a resizable array based stack implementation which doubles in size whenever it becomes full and shrinks by half whenever occupancy reaches below 1/4 of it's entire size. We can access our array based stack implementation by including the header file r2_arrstack.h. Our stack is represented by this structure: 
+
+```C
 struct r2_arrstack{
         void **data;/*data array*/
-        r2_uint64 top; /*position where next element will be inserted*/
-        r2_uint64 ncount; /*number of elements*/
-        r2_uint64 ssize; /*size of stack*/
-        r2_fd fd; /*A callback function to free each item in data array*/; 
-        r2_cpy cpy; /*A callback function used to copy each item in data array */
-        r2_cmp cmp; /*A comparison callback function used to compare data items in array*/
-}; 
-`
+        r2_uint64 top;/*position where next element will be inserted*/
+        r2_uint64 ncount;/*number of elements*/
+        r2_uint64 ssize;/*size of stack*/
+        r2_fd fd;/*A callback function to free each item in data array*/; 
+        r2_cpy cpy;/*A callback function used to copy each item in data array */
+        r2_cmp cmp;/*A comparison callback function used to compare data items in array*/
+};
+``` 
+Under no circumstances should the fields _**data, top, ncount, ssize**_ be accessed or modified. Modifying any of these fields will result in the stack operating incorrectly. 
+
+### Creation
+
+Below we demonstrate how to create a stack: 
+
+```C
+struct r2_arrstack *stack = r2_create_arrstack(size, fd, cpy, cmp);
+```
+r2_create_stack takes four arguments namely size, fd, cpy, and cmp. The default and minimum allowable size is 16. 
+To use the default size we pass 0 for the size parameter.
+
+Our stack stores pointers to variables and not the variables themselves. During a pop or destroy operation the caller may which to de-allocate memory pointed to by the pointers in our stack. fd is a callback function that both _**r2_arrstack_pop**_ and _**r2_destroy_arrstack**_ call internally to handle the de-allocation of memory pointed to by the pointers in our stack. If pointers in our stack points to dynamically allocated memory and the caller function wishes to de-allocate the memory upon a pop or destruction of the stack then the fd parameter should not be **NULL**. cpy stands for copy; if user wishes to make a deep copy of the stack then they should ensure cpy is not **NULL** whenever _**r2_arrstack_copy**_ is called. cmp is a callback function used to compare elements. Although stacks aren't generally compared, we implemented a comparison function called _**r2_arrstack_compare**_ which compares two stacks. To do a deep comparison ensure cmp is not **NULL ** whenever **r2_arrstack_compare** is called.
+
+### Destruction
+Below we demonstrate how to destroy a stack: 
+```C
+stack = r2_destroy_arrstack(stack);
+```
+
+Whenever any data structure is destroyed properly in our library the destroy function returns a **NULL** pointer. Checking for the **NULL** pointer means the stack was destroyed successfully.
+
