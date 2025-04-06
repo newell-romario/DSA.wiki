@@ -49,4 +49,4 @@ for(r2_uint16 i = 0; i < 10; ++i){
 }
 ```
 
-The function that we use to push elements on the stack is r2_arrstack_push which takes the stack, and data as arguments. A successful push operation returns **TRUE** while  an unsuccessful push operation returns **FALSE** 
+The function that we use to push elements on the stack is r2_arrstack_push which takes the stack, and data as arguments. A successful push operation returns **TRUE** while  an unsuccessful push operation returns **FALSE**. 
