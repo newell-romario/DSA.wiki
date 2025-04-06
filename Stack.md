@@ -24,7 +24,7 @@ struct r2_arrstack{
 ``` 
 Under no circumstances should the fields _**data, top, ncount, ssize**_ be accessed or modified. Modifying any of these fields will result in the stack operating incorrectly. 
 
-### Creation
+## Creation
 
 Below we demonstrate how to create a stack: 
 
@@ -36,7 +36,7 @@ To use the default size we pass 0 for the size parameter.
 
 Our stack stores pointers to variables and not the variables themselves. During a pop or destroy operation the caller may which to de-allocate memory pointed to by the pointers in our stack. fd is a callback function that both _**r2_arrstack_pop**_ and _**r2_destroy_arrstack**_ call internally to handle the de-allocation of memory pointed to by the pointers in our stack. If pointers in our stack points to dynamically allocated memory and the caller function wishes to de-allocate the memory upon a pop or destruction of the stack then the fd parameter should not be **NULL**. cpy stands for copy; if user wishes to make a deep copy of the stack then they should ensure cpy is not **NULL** whenever _**r2_arrstack_copy**_ is called. cmp is a callback function used to compare elements. Although stacks aren't generally compared, we implemented a comparison function called _**r2_arrstack_compare**_ which compares two stacks. To do a deep comparison ensure cmp is not **NULL ** whenever **r2_arrstack_compare** is called.
 
-### Destruction
+## Destruction
 Below we demonstrate how to destroy a stack: 
 ```C
 stack = r2_destroy_arrstack(stack);
