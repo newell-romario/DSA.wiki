@@ -7,7 +7,7 @@ Accessing an element in an array based stack means the CPU will load as much of 
 
 On the other hand, one would choose to implement a stack as a linked structure because an array based stack maybe fixed in terms of size if it is not implemented as a resizable array. A linked structure is not fixed in terms of size. It grows as along memory is available.
 
-## Array Based Stack
+# Array Based Stack
 
 Our library has a resizable array based stack implementation which doubles in size whenever it becomes full and shrinks by half whenever occupancy reaches below 1/4 of it's entire size. We can access our array based stack implementation by including the header file r2_arrstack.h. Our stack is represented by this structure: 
 
