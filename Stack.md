@@ -41,12 +41,7 @@ Whenever any data structure is destroyed properly in our library the destroy fun
 
 Below we demonstrate how to push an element onto the stack: 
 ```C
-r2_int64 arr[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-struct r2_arrstack *r2_create_arrstack(0, NULL, NULL, NULL);
-for(r2_uint16 i = 0; i < 10; ++i){
-     if(r2_arrstack_push(stack, &arr[i]) != TRUE)
-           printf("\nAn error occurred");
-}
+r2_arrstack_push(stack, data);
 ```
 
 The function that we use to push elements on the stack is r2_arrstack_push which takes the stack, and data as arguments. A successful push operation returns **TRUE** while  an unsuccessful push operation returns **FALSE**. 
