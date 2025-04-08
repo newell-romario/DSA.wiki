@@ -51,4 +51,6 @@ r2_arrstack_pop(stack);
 ```
 A successful pop operation returns **TRUE** while  an unsuccessful push operation returns **FALSE**. 
 
+The other functions in r2_arrstack.h are intuitive plus there's documentation and we demonstrate how to further use it in **r2_arrstack_test.c**.
+
 # Linked Stack
