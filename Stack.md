@@ -51,3 +51,4 @@ r2_arrstack_pop(stack);
 ```
 A successful pop operation returns **TRUE** while  an unsuccessful push operation returns **FALSE**. 
 
+# Linked Stack
