@@ -54,3 +54,19 @@ A successful pop operation returns **TRUE** while  an unsuccessful push operatio
 The other functions in r2_arrstack.h are intuitive plus there's documentation and we demonstrate how to further use it in **r2_arrstack_test.c**.
 
 # Linked Stack
+
+To use our linked stack include the header file **r2_stack.h**.
+
+The linked stack is represented by the structure:
+
+```C
+struct r2_stack{
+        struct r2_stacknode *top;/*top of stack*/
+        r2_int64 ssize;/*number of elements in stack*/
+        r2_cmp cmp;/*A callback comparison function*/
+        r2_cpy cpy;/*A callback copy function*/
+        r2_fd fd;/*A callback function to free memory occupied by data*/           
+};
+```
+
+Similar to the array stack implementation the fields **top** and **ssize** should not be modified or accessed.
