@@ -48,6 +48,12 @@ r2_arrstack_pop(stack);
 ```
 A successful pop operation returns **TRUE**. 
 
+Top of stack:
+```C
+int *data = r2_arrstack_top(stack);
+printf("\nThe last number stored on top of the stack is: %d", *data);
+```
+
 The other functions in **r2_arrstack.h** are intuitive and are demonstrate in **r2_arrstack_test.c**.
 
 # Linked Stack
