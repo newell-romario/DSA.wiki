@@ -1,7 +1,7 @@
 # Array Stack
 A stack is a linear data structure that follows the last in first out (LIFO) philosophy. This simply means we access elements from the newest to the oldest. The insertion operation of a stack is called a **push** while the deletion is called a **pop**. These two operations have a time complexity of O(1). A stack can be implemented either as a resizable array or linked list. 
 
-Why would one choose to implement a stack as an array? One would choose to implement a stack as an array for better **cache performance**. Modern computers use cache to speed up the access of frequently or recently accessed data or instructions; cache works by storing recently or frequently accessed data or instructions. Whenever the CPU needs to load instructions or data from memory it first checks cache. Accessing cache is faster than accessing the main memory. This means whenever a cache miss occurs the CPU spends more resources accessing needed instructions or data. 
+Why would one choose to implement a stack as an array? One would choose to implement a stack as an array for better **cache performance**. Modern computers use cache to speed up the access of frequently or recently accessed data or instructions; cache works by storing frequently or recently accessed data or instructions. Whenever the CPU needs to load instructions or data from memory it first checks cache. Accessing cache is faster than accessing the main memory. This means whenever a cache miss occurs the CPU spends more resources accessing needed instructions or data. 
 
 Accessing an element in an array based stack means the CPU will load as much of that memory region into cache for future accesses because of spatial locality. Spatial locality states that data near each other in memory has a higher probability of being accessed in the future than data further away in memory. Implementing the stack as an array means we can access numerous elements quicker because the entire memory region may have been loaded into cache during the last access versus that of a linked based stack where we each link may be a potential cache miss which is costly.
 
@@ -51,7 +51,7 @@ r2_arrstack_pop(stack);
 ```
 A successful pop operation returns **TRUE** while  an unsuccessful push operation returns **FALSE**. 
 
-The other functions in r2_arrstack.h are intuitive plus there's documentation and we demonstrate how to further use it in **r2_arrstack_test.c**.
+The other functions in **r2_arrstack.h** are intuitive.
 
 # Linked Stack
 
@@ -70,3 +70,39 @@ struct r2_stack{
 ```
 
 Similar to the array stack implementation the fields **top** and **ssize** should not be modified or accessed.
+
+Creating a linked stack is similar to how we created the array stack. The only difference is we don't pass a size parameter. 
+
+```C
+struct r2_stack *stack = r2_create_stack(cmp, cpy, fd);
+```
+
+Destroying a linked stack is the exact same and we can test for **NULL** to determine if the stack was destroyed properly.
+
+```C
+r2_destroy_stack(stack);
+```
+
+Pushing an element onto the stack: 
+
+```C
+r2_stack_push(stack, data);
+```
+
+Similarly we can check the return value for **TRUE** which indicates the push was successful.
+
+Popping an element from the stack: 
+```C
+r2_stack_pop(stack);
+```
+
+Similarly we can check the return value for **TRUE** which indicates the pop was successful.
+
+Top of stack:
+
+We can retrieve the top of stack by using the function r2_stack_peek which returns a pointer of type r2_stacknode. Accessing the element on top of the stack is simply accessing the structure field data.
+```C
+struct r2_stacknode *top = r2_stack_peek(stack);
+/*Accessing data*/ 
+int *data = top->data;
+```
