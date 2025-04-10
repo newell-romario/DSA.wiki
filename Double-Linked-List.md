@@ -62,3 +62,21 @@ r2_list_delete(list, pos);
 
 ```
 A successful deletion operations returns **TRUE**.
+
+Position:
+
+```C
+
+
+/*Get the 1st node in the list*/
+struct r2_listnode *pos = r2_listnode_first(list);
+
+/*Getting the last node*/
+struct r2_listnode *pos =  r2_listnode_last(list);
+
+/*Getting the first node using at*/
+struct r2_listnode *pos = r2_listnode_at(list, 1); 
+
+/*Get the 5th node in the list*/
+struct r2_listnode *pos = r2_listnode_at(list, 5); 
+```
