@@ -68,7 +68,7 @@ Position:
 ```C
 
 
-/*Get the 1st node in the list*/
+/*Get the first node in the list*/
 struct r2_listnode *pos = r2_listnode_first(list);
 
 /*Getting the last node*/
