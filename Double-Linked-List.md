@@ -24,3 +24,41 @@ Destroying a list:
 ```C
 r2_destroy_list(list);
 ```
+
+Insertion:
+```C
+/*Inserting at the front of the list*/
+r2_list_insert_at_front(list, data);
+
+/*Inserting at the end of the list*/
+r2_list_insert_at_back(list, data); 
+
+/*Get the 5th node in the list*/
+struct r2_listnode *pos= r2_listnode_at(list, 5);
+
+/*Inserting a new node after the 5th position*/
+r2_list_insert_after(list, pos, data);
+
+/*Inserting a new node before the 5th position*/
+r2_list_insert_before(list, pos, data);
+```
+
+A successful insertion operation returns **TRUE**.
+
+Deletion:
+```C
+
+/*Deleting the first element in the list*/
+r2_list_delete_at_front(list);
+
+/*Deleting the last element in the list*/
+r2_list_delete_at_back(list);
+
+/*Get the 5th node in the list*/
+struct r2_listnode *pos= r2_listnode_at(list, 5); 
+
+/*Removes this node from the list*/
+r2_list_delete(list, pos);
+
+```
+A successful deletion operations returns **TRUE**.
