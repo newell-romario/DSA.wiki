@@ -3,9 +3,9 @@ A stack is a linear data structure that follows the last in first out (LIFO) phi
 
 Why would one choose to implement a stack as an array? One would choose to implement a stack as an array for better **cache performance**. Modern computers use cache to speed up the access of frequently or recently accessed data or instructions; cache works by storing frequently or recently accessed data or instructions. Whenever the CPU needs to load instructions or data from memory it first checks cache. Accessing cache is faster than accessing the main memory. This means whenever a cache miss occurs the CPU spends more resources accessing needed instructions or data. 
 
-Accessing an element in an array based stack means the CPU will load as much of that memory region into cache for future accesses because of spatial locality. Spatial locality states that data near each other in memory has a higher probability of being accessed in the future than data further away in memory. Implementing the stack as an array means we can access numerous elements quicker because the entire memory region may have been loaded into cache during the last access versus that of a linked based stack where we each link may be a potential cache miss which is costly.
+Accessing an element in an array based stack means the CPU will load as much of that memory region into cache for future accesses because of spatial locality. Spatial locality states that data in closer proximity in memory has a higher probability of being accessed in the future than data farther away in memory. Implementing the stack as an array means we can access numerous elements quicker because the entire memory region may have been loaded into cache during the last access versus that of a linked based stack where each link may be a potential cache miss which is costly.
 
-On the other hand, one would choose to implement a stack as a linked structure because an array based stack maybe fixed in terms of size if it is not implemented as a resizable array. A linked structure is not fixed in terms of size. It grows as along as memory is available.
+On the other hand, one would choose to implement a stack as a linked structure because an array based stack maybe fixed in terms of size if it is not implemented as a resizable array and even if it is implemented as a resizable array resizing is expensive. A linked structure is not fixed in terms of size. It grows as along as memory is available.
 
 Our library has a resizable array based stack implementation which can be accessed by including the header file **r2_arrstack.h**. Our array based stack is represented by this structure: 
 
@@ -23,10 +23,10 @@ struct r2_arrstack{
 Under no circumstances should the fields _**data, top, ncount, ssize**_ be accessed or modified. Modifying any of these fields will result in the stack operating incorrectly. 
 
 Below we demonstrate how to create an array based stack: 
-
 ```C
 struct r2_arrstack *stack = r2_create_arrstack(size, fd, cpy, cmp);
 ```
+
 **r2_create_stack** takes four arguments namely _**size, fd, cpy, and cmp**_. The default and minimum allowable size is 16. 
 To use the default size we pass 0 for the size parameter.
 
@@ -43,15 +43,15 @@ Below we demonstrate how to push an element onto the stack:
 ```C
 r2_arrstack_push(stack, data);
 ```
-A successful push operation returns **TRUE** while  an unsuccessful push operation returns **FALSE**. 
+A successful push operation returns **TRUE** while an unsuccessful push operation returns **FALSE**. 
 
 Below we demonstrate how to pop an element from the stack:
 ```C
 r2_arrstack_pop(stack);
 ```
-A successful pop operation returns **TRUE** while  an unsuccessful push operation returns **FALSE**. 
+A successful pop operation returns **TRUE** while an unsuccessful push operation returns **FALSE**. 
 
-The other functions in **r2_arrstack.h** are intuitive.
+The other functions in **r2_arrstack.h** are intuitive and are demonstrate in **r2_arrstack_test.c**.
 
 # Linked Stack
 
@@ -100,9 +100,12 @@ Similarly we can check the return value for **TRUE** which indicates the pop was
 
 Top of stack:
 
-We can retrieve the top of stack by using the function r2_stack_peek which returns a pointer of type r2_stacknode. Accessing the element on top of the stack is simply accessing the structure field data.
+We can retrieve the top of the stack by using the function r2_stack_peek which returns a pointer of type _**r2_stacknode**_. Accessing the element on top of the stack is simply accessing the structure field data.
 ```C
 struct r2_stacknode *top = r2_stack_peek(stack);
 /*Accessing data*/ 
 int *data = top->data;
+printf("\nThe last number stored on top of the stack is: %d", *data);
 ```
+
+The other functions are intuitive and are demonstrated in **r2_stack_test.c**.
