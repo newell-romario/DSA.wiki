@@ -14,4 +14,10 @@ struct r2_queue{
 };
 ```
 
-The only fields that should be accessed are cmp, cpy and fd.
+The only fields that should be accessed or modified are cmp, cpy and fd.
+
+### Creation
+
+```C
+struct r2_queue *queue = r2_create_queue(cmp, cpy, fd);
+```
