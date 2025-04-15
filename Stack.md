@@ -22,7 +22,7 @@ struct r2_arrstack{
 ``` 
 Under no circumstances should the fields _**data, top, ncount, ssize**_ be accessed or modified. 
 
-### Creating an array stack 
+### Creation
 
 ```C
 struct r2_arrstack *stack = r2_create_arrstack(size, fd, cpy, cmp);
@@ -30,18 +30,18 @@ struct r2_arrstack *stack = r2_create_arrstack(size, fd, cpy, cmp);
 
 The default and minimum allowable size is 16. To use the default size we pass 0 for the size parameter.
 
-### Destroying an array stack 
+### Destruction
 ```C
 stack = r2_destroy_arrstack(stack);
 ```
 
-### Pushing an element 
+### Pushing 
 ```C
 r2_arrstack_push(stack, data);
 ```
 A successful push operation returns **TRUE**. 
 
-### Popping an element
+### Popping
 
 ```C
 r2_arrstack_pop(stack);
@@ -72,18 +72,18 @@ struct r2_stack{
 
 Similar to the array stack implementation the fields **top** and **ssize** should not be modified or accessed.
 
-### Creating linked stack
+### Creation
 
 ```C
 struct r2_stack *stack = r2_create_stack(cmp, cpy, fd);
 ```
 
-### Destroying linked stack
+### Destruction
 ```C
 r2_destroy_stack(stack);
 ```
 
-### Pushing an element onto the stack: 
+### Pushing
 
 ```C
 r2_stack_push(stack, data);
@@ -91,7 +91,7 @@ r2_stack_push(stack, data);
 
 A return value of **TRUE** means the operation was successful.
 
-### Popping an element from the stack 
+### Popping 
 ```C
 r2_stack_pop(stack);
 ```
