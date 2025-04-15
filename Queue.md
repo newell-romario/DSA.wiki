@@ -14,10 +14,45 @@ struct r2_queue{
 };
 ```
 
-The only fields that should be accessed or modified are cmp, cpy and fd.
+The only fields that should be accessed or modified are **cmp, cpy and fd**.
 
 ### Creation
 
 ```C
 struct r2_queue *queue = r2_create_queue(cmp, cpy, fd);
+```
+
+### Destruction
+```C
+r2_destroy_queue(queue);
+```
+
+### Enqueue
+
+```C
+if(r2_queue_enqueue(queue, data) == TRUE)
+     printf("Enqueued");
+```
+### Dequeue
+
+```C
+if(r2_queue_dequeue(queue) == TRUE)
+   printf("Dequeued");
+```
+
+### Front
+```C
+//First element in the queue
+
+struct r2_queuenode *front = r2_queue_front(queue);
+int *id = front->data;
+printf("\nFirst customer: %d", *id);
+
+### Rear
+
+```C
+//Last element in the queue
+struct r2_queuenode *rear = r2_queue_rear(queue);
+int *id = rear->data;
+printf("\nLast customer: %d", *id);
 ```
