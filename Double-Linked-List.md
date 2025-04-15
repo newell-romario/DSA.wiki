@@ -13,13 +13,13 @@ struct r2_list{
 ```
 The fields **front, rear and lsize** should not be accessed or modified.
 
-### Creating a list
+### Creation
 
 ```C
 struct r2_list *list = r2_create_list(cmp, cpy, fd); 
 ```
 
-### Destroying a list 
+### Destruction
 
 ```C
 r2_destroy_list(list);
