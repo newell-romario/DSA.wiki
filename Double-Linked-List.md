@@ -1,6 +1,10 @@
 A double linked list is a linear data structure where the node contains a previous and next pointer. The previous pointer as its name implies points to the previous node in the list and the next pointer points to the next node in the list. This setup is advantageous because it allows us to traverse the list in any direction (forward/reverse) and remove a node at any position in the list i.e. we’re no longer restricted to insertion and deletion only at the front/rear of the list. A double linked list offers more functions than the single linked list. In a double linked list we’re able to insert at front, insert at back, remove at back, remove at front, insert after position p, insert before position p, remove node at position p and get node at position p. 
 
-Our double linked list implementation can be accessed by including the header file **r2_list.h**. We represent the double linked list using the structure: 
+Our double linked list implementation can be accessed by including the header file **r2_list.h**.
+
+### Representation
+We represent the double linked list using the structure:
+ 
 ```C
 struct r2_list{
         struct r2_listnode *front;/*first node in list*/
@@ -66,7 +70,6 @@ A successful deletion operations returns **TRUE**.
 ### Position
 
 ```C
-
 
 /*Get the first node in the list*/
 struct r2_listnode *pos = r2_listnode_first(list);
