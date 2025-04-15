@@ -48,7 +48,7 @@ r2_arrstack_pop(stack);
 ```
 A successful pop operation returns **TRUE**. 
 
-### Top of stack:
+### Top of stack
 ```C
 int *data = r2_arrstack_top(stack);
 printf("\nThe last number stored on top of the stack is: %d", *data);
