@@ -7,8 +7,11 @@ Accessing an element in an array based stack means the CPU will load as much of 
 
 On the other hand, one would choose to implement a stack as a linked structure because an array based stack maybe fixed in terms of size if it is not implemented as a resizable array and even if it is implemented as a resizable array resizing is expensive. A linked structure is not fixed in terms of size. It grows as along as memory is available.
 
-Our library has a resizable array based stack implementation which can be accessed by including the header file **r2_arrstack.h**. Our array based stack is represented by this structure: 
+Our library has a resizable array based stack implementation which can be accessed by including the header file **r2_arrstack.h**. 
 
+### Representation
+
+Our array based stack is represented by this structure: 
 ```C
 struct r2_arrstack{
         void **data;/*data array*/
@@ -57,6 +60,8 @@ printf("\nThe last number stored on top of the stack is: %d", *data);
 # Linked Stack
 
 To use our linked stack include the header file **r2_stack.h**.
+
+### Representation
 
 The linked stack is represented by the structure:
 
