@@ -13,19 +13,19 @@ struct r2_list{
 ```
 The fields **front, rear and lsize** should not be accessed or modified.
 
-### Creating a list: 
+### Creating a list
 
 ```C
 struct r2_list *list = r2_create_list(cmp, cpy, fd); 
 ```
 
-### Destroying a list: 
+### Destroying a list 
 
 ```C
 r2_destroy_list(list);
 ```
 
-### Insertion:
+### Insertion
 ```C
 /*Inserting at the front of the list*/
 r2_list_insert_at_front(list, data);
@@ -45,7 +45,7 @@ r2_list_insert_before(list, pos, data);
 
 A successful insertion operation returns **TRUE**.
 
-### Deletion:
+### Deletion
 ```C
 
 /*Deleting the first element in the list*/
@@ -63,7 +63,7 @@ r2_list_delete(list, pos);
 ```
 A successful deletion operations returns **TRUE**.
 
-### Position:
+### Position
 
 ```C
 
