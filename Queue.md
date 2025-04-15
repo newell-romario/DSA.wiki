@@ -47,9 +47,9 @@ if(r2_queue_dequeue(queue) == TRUE)
 struct r2_queuenode *front = r2_queue_front(queue);
 int *id = front->data;
 printf("\nFirst customer: %d", *id);
+```
 
 ### Rear
-
 ```C
 //Last element in the queue
 struct r2_queuenode *rear = r2_queue_rear(queue);
