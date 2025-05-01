@@ -35,7 +35,7 @@ The default and minimum allowable size is 16. To use the default size we pass 0 
 
 ### Destruction
 ```C
-stack = r2_destroy_arrstack(stack);
+r2_destroy_arrstack(stack);
 ```
 
 ### Pushing 
