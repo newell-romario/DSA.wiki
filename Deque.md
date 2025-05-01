@@ -13,7 +13,7 @@ struct r2_deque{
         r2_uint64 dsize; /*Number of elements in deque*/
 };
 ```
-
+The **_fields front, rear and dsize_** should not be modified or accessed.
 ### Creation
 ```C
 struct r2_deque *deque = r2_create_deque(cmp, cpy, fd);
