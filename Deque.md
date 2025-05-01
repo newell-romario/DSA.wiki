@@ -42,11 +42,28 @@ if(r2_deque_insert_at_front(deque, &skip))
 ```
 ### Deletion
 ```C
-//Removing the last element in the deque
+/*Removing the last element in the deque*/
 if(r2_deque_delete_at_back(deque))
    printf("\nWe deleted the last element!"); 
 
-//Removing the first element in the deque
+/*Removing the first element in the deque*/
 if(r2_deque_delete_at_front(deque))
   printf("\nWe deleted the first element!"); 
 ```
+
+### Rear
+```C
+/*Getting last element in deque.*/
+struct r2_dequenode *rear = r2_deque_rear(deque); 
+int *rear = rear->data; 
+printf("\nRear: %ld", *rear);
+```
+
+### Front
+```C
+/*Getting first element in deque.*/
+struct r2_dequenode *front = r2_deque_rear(deque); 
+int *front = front->data; 
+printf("\nFront: %ld", *front);
+```
+
