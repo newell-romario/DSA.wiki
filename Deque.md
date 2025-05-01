@@ -1,1 +1,52 @@
-A deque or double ended queue is a linear data structure where insertion and deletion is allowed to happen at both ends. It's a queue where the restriction of only inserting at the rear is lifted and also the restriction of deleting at the front is lifted. The main operations of a deque are insert at front/rear and delete at front/rear. The insertion operations for a deque run in constant time whilst only one of the deletions run in constant time. The deletion at the rear runs in linear time whilst the deletion at the front runs in constant time. 
+A deque or double ended queue is a linear data structure where insertion and deletion is allowed to happen at both ends.
+
+### Representation
+
+A deque is represented by the structure below:
+```C
+struct r2_deque{
+        struct r2_dequenode  *front;/*Front of deque*/
+        struct r2_dequenode  *rear;/*Rear of deque*/
+        r2_cmp cmp;/*A comparison callback function*/
+        r2_cpy cpy;/*A callback function to copy values*/
+        r2_fd fd;/*A callback function that release memory*/
+        r2_uint64 dsize; /*Number of elements in deque*/
+};
+```
+
+### Creation
+```C
+struct r2_deque *deque = r2_create_deque(cmp, cpy, fd);
+```
+
+### Destruction
+```C
+r2_destroy_deque(deque)
+```
+### Insertion
+```C
+int first = 1; 
+int last  = 5; 
+
+if(r2_deque_insert_at_front(deque, &first))
+     printf("\nSuccessfully inserted the first number.");
+
+
+if(r2_deque_insert_at_back(deque, &last))
+   printf("\nSuccessfully inserted the last number.");
+
+
+int skip = 2; 
+if(r2_deque_insert_at_front(deque, &skip))
+     printf("\nI was moved to the front of line.");
+```
+### Deletion
+```C
+//Removing the last element in the deque
+if(r2_deque_delete_at_back(deque))
+   printf("\nWe deleted the last element!"); 
+
+//Removing the first element in the deque
+if(r2_deque_delete_at_front(deque))
+  printf("\nWe deleted the first element!"); 
+```
