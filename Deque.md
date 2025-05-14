@@ -62,7 +62,7 @@ printf("\nRear: %ld", *rear);
 ### Front
 ```C
 /*Getting first element in deque.*/
-struct r2_dequenode *front = r2_deque_rear(deque); 
+struct r2_dequenode *front = r2_deque_front(deque); 
 int *front = front->data; 
 printf("\nFront: %ld", *front);
 ```
