@@ -13,5 +13,9 @@ We can implement a binary heap as either a tree or ingeniously impose a tree str
 
 See **Introduction to Algorithms Section 6** for a better explanation. 
 
-
+### Representation
+### Creation
+### Destruction
+### Insertion
+### Deletion
 
