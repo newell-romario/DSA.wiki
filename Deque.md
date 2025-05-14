@@ -21,7 +21,7 @@ struct r2_deque *deque = r2_create_deque(cmp, cpy, fd);
 
 ### Destruction
 ```C
-r2_destroy_deque(deque)
+r2_destroy_deque(deque);
 ```
 ### Insertion
 ```C
