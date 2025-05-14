@@ -1,4 +1,4 @@
-A **priority queue data **structure is concerned with storing the elements by their associated priority (i.e. elements with lower priorities are stored first or elements with higher priority are stored first). 
+A **priority queue data** structure is concerned with storing the elements by their associated priority (i.e. elements with lower priorities are stored first or elements with higher priority are stored first). 
 
 A heap specifically a binary heap is a common way of implementing a priority queue. A binary heap comes in two types
 either it's a max heap or a min heap. 
