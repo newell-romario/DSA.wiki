@@ -34,6 +34,7 @@ The fields _**data, type, ncount, and pqsize**_ should not be modified or access
 
 Creating a priority queue is fairly simple. We can create a priority queue as seen below: 
 ```C
+/*Type is either 0 for min heap or 1 for max heap*/
 struct r2_pq *pq = r2_create_priority_queue(pqsize, type, cmp, fd, kcpy);
 ```
 When creating a priority queue the arguments **type and cmp** is required. Example of the comparison function for a heap: 
