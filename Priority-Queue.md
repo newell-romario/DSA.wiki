@@ -52,5 +52,21 @@ r2_int16 cmp(const void *a, const void *b)
 r2_destroy_priority_queue(pq);
 ```
 ### Insertion
+```C
+struct r2_locator *loc = r2_pq_insert(pq, data);
+if(loc != NULL)
+  printf("\nSuccess");
+
+```
+We do not modify any of the fields in the locator directly.  
 ### Deletion
 
+```C
+/*Getting the root*/
+struct r2_locator *root = r2_pq_first(pq);
+/*Removing the root*/
+if(r2_pq_remove(pq, loc))
+   printf("\nSuccess");
+
+
+```
